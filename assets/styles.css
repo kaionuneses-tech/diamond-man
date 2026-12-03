@@ -9,6 +9,9 @@
   --cinza: #556676;
   --linha: #D4E1EA;
   --whats: #1FAF54;
+  --ouro: #E2B33C;
+  --ouro-claro: #F7DC8A;
+  --ouro-texto: #8A6510; /* ouro com contraste AA sobre fundo claro */
 
   --f-titulo: "League Spartan", "Segoe UI", sans-serif;
   --f-texto: "Albert Sans", "Segoe UI", sans-serif;
@@ -40,11 +43,19 @@ p { margin: 0 0 1em; max-width: 62ch; }
   display: inline-flex; align-items: center; gap: .6em;
   padding: .9em 1.5em; border: 2px solid transparent; border-radius: 4px;
   font: 600 1rem/1 var(--f-texto); text-decoration: none; cursor: pointer;
-  transition: background-color .15s, color .15s, border-color .15s;
+  transition: background-color .15s, color .15s, border-color .15s, transform .2s ease-out;
 }
 .btn svg { width: 1.2em; height: 1.2em; flex: none; }
-.btn--primary { background: var(--diamante); color: var(--marinho); }
-.btn--primary:hover { background: #7CCAF0; }
+.btn--primary {
+  background: linear-gradient(120deg, var(--ouro-claro), var(--ouro) 45%, #C99A2A);
+  color: var(--marinho); position: relative; overflow: hidden;
+}
+.btn--primary::after { /* reflexo que passa pelo botão no hover */
+  content: ""; position: absolute; inset: 0; transform: translateX(-120%) skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.65), transparent);
+}
+.btn--primary:hover::after { transform: translateX(120%) skewX(-20deg); transition: transform .6s ease; }
+.btn--primary:hover { filter: brightness(1.06); }
 .btn--ghost { border-color: currentColor; color: var(--branco); }
 .btn--ghost:hover { background: rgba(255,255,255,.08); }
 .btn--dark { background: var(--marinho); color: var(--branco); }
@@ -56,6 +67,12 @@ p { margin: 0 0 1em; max-width: 62ch; }
 .brand { display: flex; align-items: center; gap: 14px; color: var(--branco); text-decoration: none; }
 .brand img { width: 46px; height: auto; }
 .brand-name { font: 600 1.35rem/0.92 var(--f-titulo); letter-spacing: .04em; }
+.ouro {
+  background: linear-gradient(100deg, var(--ouro) 0 35%, #FFF3C4 50%, var(--ouro) 65% 100%) 0 0 / 300% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.brand:hover .ouro { animation: brilho 1.2s ease; }
+@keyframes brilho { from { background-position: 100% 0; } to { background-position: 0 0; } }
 .brand-name small { display: block; font: 500 .62rem/1 var(--f-texto); letter-spacing: .14em; color: var(--diamante); margin-top: 6px; }
 @media (max-width: 420px) { .brand-name small { font-size: .55rem; letter-spacing: .06em; white-space: nowrap; } }
 .site-nav { display: flex; align-items: center; gap: 28px; }
@@ -83,12 +100,22 @@ p { margin: 0 0 1em; max-width: 62ch; }
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--corte)), 50% 100%, 0 calc(100% - var(--corte)));
   position: relative; overflow: hidden;
 }
-.hero .container { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+.hero::before { /* holofote dourado que segue o mouse (--mx/--my vêm do main.js) */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(520px circle at var(--mx, 75%) var(--my, 40%), rgba(226,179,60,.16), rgba(74,179,232,.06) 45%, transparent 70%);
+}
+.hero .container { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; position: relative; }
 .hero p { color: #C9D6E0; font-size: 1.2rem; }
-.hero-local { color: var(--diamante); font-weight: 500; margin-bottom: 1.2em; }
+.hero-local { color: var(--ouro); font-weight: 500; margin-bottom: 1.2em; }
 .hero-acoes { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 2em; }
-.hero-diamante { width: 100%; max-width: 440px; justify-self: end; }
-.hero-diamante path { stroke: var(--diamante); stroke-width: 1.6; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.hero-diamante {
+  width: 100%; max-width: 440px; justify-self: end; cursor: pointer;
+  transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .25s ease-out; filter: drop-shadow(0 0 24px rgba(226,179,60,.25));
+}
+.hero-diamante.girando { animation: girar .9s cubic-bezier(.3,1.4,.5,1); }
+@keyframes girar { from { transform: perspective(700px) rotateY(0); } to { transform: perspective(700px) rotateY(360deg); } }
+.hero-diamante path { stroke: url(#lapida); stroke-width: 1.6; fill: none; stroke-linejoin: round; stroke-linecap: round; }
 .hero-diamante .grade { stroke: rgba(74,179,232,.16); stroke-width: .4; }
 @media (prefers-reduced-motion: no-preference) {
   .hero-diamante .traco { stroke-dasharray: 1; stroke-dashoffset: 1; animation: lapidar 1.6s cubic-bezier(.6,0,.2,1) forwards; }
@@ -124,10 +151,11 @@ p { margin: 0 0 1em; max-width: 62ch; }
 .servicos { list-style: none; margin: 0; padding: 0; }
 .servico {
   display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.3fr) auto; gap: 16px 32px; align-items: start;
-  padding: 36px 0; border-top: 1px solid var(--linha);
+  padding: 36px 16px; margin-inline: -16px; border-top: 1px solid var(--linha);
 }
 .servico:last-child { border-bottom: 1px solid var(--linha); }
-.servico img { width: 40px; margin-top: 2px; }
+.servico img { width: 40px; margin-top: 2px; transition: transform .4s cubic-bezier(.3,1.6,.5,1); }
+.servico:hover img { transform: rotate(-12deg) scale(1.2); }
 .servico h3 { margin: 0; }
 .servico p { margin: 0; color: var(--cinza); }
 .servico ul { margin: 12px 0 0; padding-left: 1.1em; color: var(--cinza); }
@@ -142,7 +170,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
 .diferenciais { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 32px; }
 .diferenciais h3 { font-size: 1.25rem; }
 .diferenciais p { color: var(--cinza); margin: 0; }
-.diferencial { border-left: 3px solid var(--diamante); padding-left: 20px; }
+.diferencial { border-left: 3px solid var(--ouro); padding-left: 20px; }
 @media (max-width: 900px) { .diferenciais { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .diferenciais { grid-template-columns: 1fr; } }
 
@@ -173,7 +201,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
 .passos li { counter-increment: passo; }
 .passos li::before {
   content: counter(passo); display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 20px; padding-bottom: 10px;
-  font: 600 1.5rem/1 var(--f-titulo); color: var(--marinho); background: var(--diamante);
+  font: 600 1.5rem/1 var(--f-titulo); color: var(--marinho); background: linear-gradient(135deg, var(--ouro-claro), var(--ouro));
   clip-path: polygon(25% 0, 75% 0, 100% 35%, 50% 100%, 0 35%);
 }
 .passos p { color: var(--cinza); margin: 0; }
@@ -235,6 +263,21 @@ p { margin: 0 0 1em; max-width: 62ch; }
 }
 .wa-float svg { width: 32px; height: 32px; fill: #fff; }
 .wa-float:hover { background: #1B9A4A; }
+.wa-float { transition: transform .2s ease-out, background-color .15s; }
+.hero .dica { grid-column: 2; justify-self: end; margin: -24px 0 0; font-size: .9rem; color: var(--ouro); opacity: .8; }
+@media (max-width: 800px) { .hero .dica { display: none; } }
+
+/* Brilho que segue o mouse sobre linhas, painéis e diferenciais (--x/--y vêm do main.js) */
+.servico, .painel, .diferencial { position: relative; }
+.servico::before, .painel::before, .diferencial::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), rgba(226,179,60,.18), transparent 70%);
+}
+.servico:hover::before, .painel:hover::before, .diferencial:hover::before { opacity: 1; }
+.painel { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .2s ease-out; }
+
+/* Rastro de brilhos do cursor */
+.brilhos { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
 
 /* Conteúdo provisório: visível só com ?revisao na URL */
 .revisao .provisorio { outline: 2px dashed #F5A524; outline-offset: 4px; }
