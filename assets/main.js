@@ -30,7 +30,7 @@ if (!semMovimento) {
   let ps = [], rodando = false;
   const ajustar = () => {
     const dpr = devicePixelRatio || 1;
-    cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+    cv.width = cv.clientWidth * dpr; cv.height = cv.clientHeight * dpr; // tamanho real na tela, sem a barra de rolagem
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   ajustar(); addEventListener('resize', ajustar);
@@ -79,9 +79,10 @@ if (!semMovimento) {
     b.addEventListener('click', e => soltar(e.clientX, e.clientY, 18, 2)));
 
   if (mouse) {
-    // Rastro de brilhos atrás do cursor
+    // Rastro de brilhos atrás do cursor, só sobre as áreas escuras
     let ultimo = 0;
     addEventListener('pointermove', e => {
+      if (!e.target.closest?.('.hero, .section--escura, .site-header, .site-footer')) return;
       const agora = performance.now();
       if (agora - ultimo > 35) { ultimo = agora; soltar(e.clientX, e.clientY, 1, .5); }
     }, { passive: true });
