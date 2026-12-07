@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="site-header">
   <div class="container">
@@ -33,7 +34,7 @@
   </div>
 </header>
 
-<main>
+<main id="conteudo">
   <section class="hero">
     <div class="container">
       <div>
@@ -71,25 +72,21 @@
       <!-- PROVISÓRIO: confirmar com o cliente a lista e a descrição dos serviços -->
       <ul class="servicos provisorio">
         <li class="servico">
-          <img src="assets/logo.svg" alt="">
           <h3>Estação de trabalho</h3>
           <p>Uma mesa no coworking para trabalhar com internet, café e ambiente climatizado. Por dia ou por mês.</p>
           <a class="link-wa" href="https://wa.me/5527988332267?text=Ol%C3%A1!%20Quero%20saber%20o%20valor%20da%20esta%C3%A7%C3%A3o%20de%20trabalho." target="_blank" rel="noopener">Consultar valor</a>
         </li>
         <li class="servico">
-          <img src="assets/logo.svg" alt="">
           <h3>Sala privativa</h3>
           <p>Uma sala só sua para atender clientes ou trabalhar com a equipe. Ideal para advogados, corretores e consultores.</p>
           <a class="link-wa" href="https://wa.me/5527988332267?text=Ol%C3%A1!%20Quero%20saber%20o%20valor%20da%20sala%20privativa." target="_blank" rel="noopener">Consultar valor</a>
         </li>
         <li class="servico">
-          <img src="assets/logo.svg" alt="">
           <h3>Sala de reunião</h3>
           <p>Para reuniões, entrevistas e apresentações. Reserve por hora, por período ou pelo dia todo.</p>
           <a class="link-wa" href="https://wa.me/5527988332267?text=Ol%C3%A1!%20Quero%20reservar%20a%20sala%20de%20reuni%C3%A3o." target="_blank" rel="noopener">Consultar valor</a>
         </li>
         <li class="servico">
-          <img src="assets/logo.svg" alt="">
           <h3>Endereço fiscal e comercial</h3>
           <p>Registre sua empresa no nosso endereço e receba correspondências aqui, sem precisar de um escritório físico.</p>
           <a class="link-wa" href="https://wa.me/5527988332267?text=Ol%C3%A1!%20Quero%20saber%20sobre%20o%20endere%C3%A7o%20fiscal." target="_blank" rel="noopener">Consultar valor</a>
@@ -112,16 +109,16 @@
         </div>
         <div class="diferencial">
           <h3>Equipe quando precisar</h3>
-          <p>Contrate profissionais temporários ou terceirizados com a gente, sem burocracia.</p>
+          <p>Profissionais por período ou de forma contínua, com a seleção feita por nós.</p>
         </div>
         <div class="diferencial">
-          <h3>Endereço comercial de verdade</h3>
+          <h3>Endereço comercial em Vila Velha</h3>
           <p>Use nosso endereço no CNPJ, no site e nos cartões de visita.</p>
         </div>
         <!-- PROVISÓRIO: confirmar a estrutura incluída -->
         <div class="diferencial provisorio">
           <h3>Pronto para trabalhar</h3>
-          <p>Internet rápida, café e recepção para seus clientes. É só chegar.</p>
+          <p>Wi-Fi, café e recepção para os seus clientes.</p>
         </div>
       </div>
     </div>
@@ -133,14 +130,8 @@
         <h2>Conheça o espaço</h2>
         <p>Venha visitar antes de fechar. Agende pelo WhatsApp e mostramos tudo pessoalmente.</p>
       </div>
-      <!-- PROVISÓRIO: trocar cada figure pela foto real do espaço (img com alt) -->
-      <div class="fotos provisorio">
-        <figure class="foto">Foto da área de coworking (em breve)</figure>
-        <figure class="foto">Foto da sala de reunião (em breve)</figure>
-        <figure class="foto">Foto da sala privativa (em breve)</figure>
-        <figure class="foto">Foto da recepção (em breve)</figure>
-        <figure class="foto">Foto da gráfica (em breve)</figure>
-      </div>
+      <!-- PROVISÓRIO: quando o cliente enviar as fotos, voltar com a grade de fotos (classe fotos, uma figure com foto e alt para cada ambiente) -->
+      <a class="btn btn--dark" href="https://wa.me/5527988332267?text=Ol%C3%A1!%20Quero%20agendar%20uma%20visita%20ao%20coworking." target="_blank" rel="noopener">Agendar uma visita</a>
     </div>
   </section>
 
@@ -222,8 +213,10 @@
         </dl>
         <a class="btn btn--dark" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua%20Porto%20Alegre%2C%20317%2C%20Itapu%C3%A3%2C%20Vila%20Velha%20-%20ES%2C%2029101-680" target="_blank" rel="noopener">Abrir rota no Google Maps</a>
       </div>
-      <iframe title="Mapa: Rua Porto Alegre, 317, Vila Velha/ES" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-        src="https://www.google.com/maps?q=Rua%20Porto%20Alegre%2C%20317%2C%20Itapu%C3%A3%2C%20Vila%20Velha%20-%20ES%2C%2029101-680&amp;output=embed"></iframe>
+      <div class="mapa" data-src="https://www.google.com/maps?q=Rua%20Porto%20Alegre%2C%20317%2C%20Itapu%C3%A3%2C%20Vila%20Velha%20-%20ES%2C%2029101-680&amp;output=embed">
+        <p>O mapa é do Google Maps e só carrega se você pedir. O Google pode usar cookies.</p>
+        <button class="btn btn--dark" type="button">Mostrar o mapa</button>
+      </div>
     </div>
   </section>
 
@@ -249,10 +242,11 @@
             <option>Outro assunto</option>
           </select>
         </label>
-        <label>Mensagem
-          <textarea name="mensagem" rows="4" required></textarea>
+        <label>Mensagem (opcional)
+          <textarea name="mensagem" rows="4"></textarea>
         </label>
         <button class="btn btn--primary" type="submit">Enviar pelo WhatsApp</button>
+        <p class="form-nota">Os dados não ficam salvos no site: eles vão só na mensagem que você envia pelo WhatsApp. Veja a <a href="privacidade.html">Política de privacidade</a>.</p>
       </form>
     </div>
   </section>
@@ -281,7 +275,7 @@
       <p style="margin-top:12px"><a href="tel:+5527988332267">(27) 98833-2267</a><br>
       <a href="https://wa.me/5527988332267" target="_blank" rel="noopener">WhatsApp</a></p>
     </div>
-    <p class="rodape-fim">© 2026 Diamond Man Gold. Vila Velha/ES.</p>
+    <p class="rodape-fim">© 2026 Diamond Man Gold. Vila Velha/ES. <a href="privacidade.html">Política de privacidade</a> <a href="termos.html">Termos de uso</a></p>
   </div>
 </footer>
 

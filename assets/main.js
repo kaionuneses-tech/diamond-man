@@ -5,15 +5,24 @@ toggle?.addEventListener('click', () => {
   toggle.setAttribute('aria-expanded', open);
   document.body.classList.toggle('nav-open', open);
 });
-document.querySelectorAll('.site-nav a').forEach(a =>
-  a.addEventListener('click', () => { toggle?.setAttribute('aria-expanded', 'false'); document.body.classList.remove('nav-open'); }));
+const fechar = () => { toggle?.setAttribute('aria-expanded', 'false'); document.body.classList.remove('nav-open'); };
+document.querySelectorAll('.site-nav a').forEach(a => a.addEventListener('click', fechar));
+addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('nav-open')) { fechar(); toggle.focus(); } });
 
 // Formulário: em vez de e-mail, abre o WhatsApp com a mensagem pronta
 document.querySelectorAll('form[data-wa]').forEach(form => form.addEventListener('submit', e => {
   e.preventDefault();
   const d = new FormData(form);
-  const text = `Olá! Meu nome é ${d.get('nome')}.\nTenho interesse em: ${d.get('servico')}.\n\n${d.get('mensagem')}`;
+  const msg = d.get('mensagem').trim();
+  const text = `Olá! Meu nome é ${d.get('nome').trim()}.\nTenho interesse em: ${d.get('servico')}.` + (msg ? `\n\n${msg}` : '');
   window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+}));
+
+// Mapa: o iframe do Google só entra quando a pessoa pede (antes disso, nenhum cookie de terceiros)
+document.querySelectorAll('.mapa').forEach(m => m.querySelector('button').addEventListener('click', () => {
+  const f = Object.assign(document.createElement('iframe'),
+    { src: m.dataset.src, title: 'Mapa: Rua Porto Alegre, 317, Vila Velha/ES', referrerPolicy: 'no-referrer-when-downgrade' });
+  m.replaceWith(f); f.focus(); // quem usa teclado continua no mesmo lugar
 }));
 
 // ---------- Efeitos divertidos (desligados para quem pede menos movimento) ----------
@@ -97,7 +106,7 @@ if (!semMovimento) {
     });
     hero?.addEventListener('pointerleave', () => { dia?.style.setProperty('--rx', '0deg'); dia?.style.setProperty('--ry', '0deg'); });
     if (dia && !dia.closest('.hero--pagina')) {
-      const dica = Object.assign(document.createElement('p'), { className: 'dica', textContent: 'Clique no diamante ✦' });
+      const dica = Object.assign(document.createElement('p'), { className: 'dica', textContent: 'Clique no diamante' });
       dia.after(dica);
     }
 
